@@ -339,6 +339,98 @@ details p{margin-top:10px;max-width:40em}
   .privacy h1{font-size:34px}
 }
 
+/* Vaste kop */
+header.op-donker{position:sticky;top:0;z-index:6;transition:box-shadow .2s}
+header.op-donker .kop{padding-top:12px;padding-bottom:12px}
+header.op-donker.gescrold{box-shadow:0 1px 0 var(--tekst-paneel)}
+html{scroll-padding-top:69px}
+
+/* Vragen: de hele rij is aan te tikken */
+details,.weten details{padding:0}
+summary,.weten summary{min-height:44px;padding:20px 0}
+details p,.weten details p{margin-top:-8px;padding-bottom:20px}
+
+/* Beweging. Zonder JavaScript of met "verminder beweging" staat alles er gewoon. */
+@media (prefers-reduced-motion:no-preference){
+  html.js{scroll-behavior:smooth;interpolate-size:allow-keywords}
+
+  /* De spiegels gaan één voor één aan */
+  @keyframes licht-aan{
+    from{border-color:var(--tekst-paneel);box-shadow:0 0 0 rgba(255,214,150,0);filter:brightness(.35)}
+    60%{filter:brightness(1.12)}
+  }
+  .js .start-fotos img{animation:licht-aan .9s ease-out backwards}
+  .js .start-fotos img:nth-child(2){animation-delay:.25s}
+  .js .start-fotos img:nth-child(3){animation-delay:.5s}
+
+  /* Blokken schuiven binnen bij het scrollen */
+  .komt{opacity:0;transform:translateY(28px)}
+  .kwam{transition:opacity .6s ease-out,transform .6s ease-out;transition-delay:var(--wacht,0s)}
+
+  /* Prijsgroep wisselen */
+  @keyframes in{from{opacity:0;transform:translateY(8px)}}
+  .js .groep.gekozen li{animation:in .3s ease-out backwards}
+  .js .groep.gekozen li:nth-child(2){animation-delay:.04s}
+  .js .groep.gekozen li:nth-child(3){animation-delay:.08s}
+  .js .groep.gekozen li:nth-child(4){animation-delay:.12s}
+  .js .groep.gekozen li:nth-child(5){animation-delay:.16s}
+  .js .groep.gekozen li:nth-child(6){animation-delay:.2s}
+
+  /* Menu op gsm */
+  .menuscherm[open]{animation:in .25s ease-out}
+
+  /* Vragen openen */
+  details::details-content{height:0;overflow:clip;transition:height .3s ease-out,content-visibility .3s allow-discrete}
+  details[open]::details-content{height:auto}
+
+  /* Aanraken en aanwijzen */
+  .knop{transition:background .15s,transform .15s}
+  .knop:active{transform:scale(.97)}
+  .groepen button{transition:background .2s,color .2s,border-color .2s}
+  .werk figure{overflow:hidden}
+  .werk img{transition:transform .5s ease-out}
+}
+@media (prefers-reduced-motion:no-preference) and (hover:hover){
+  .werk figure:hover img{transform:scale(1.03)}
+  .hoofdnav a:not(.knop){background:linear-gradient(var(--goud),var(--goud)) 0 calc(100% - 8px)/0 1px no-repeat;transition:background-size .25s}
+  .hoofdnav a:not(.knop):hover{background-size:100% 1px}
+}
+@media (max-width:699.98px){
+  summary,.weten summary{padding:16px 0}
+  details p,.weten details p{margin-top:-8px;padding-bottom:16px}
+  /* Zonder JavaScript staat het hele menu in de kop. Die is te hoog om vast te zetten. */
+  html:not(.js) .met-balk>header{position:static}
+}
+
+/* Vaste kop op één regel houden */
+@media (min-width:700px) and (max-width:1119.98px){
+  header .kop{flex-wrap:nowrap}
+  header.op-donker .merk span{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .hoofdnav{flex-wrap:nowrap;gap:18px;font-size:16px;white-space:nowrap}
+  .hoofdnav .knop{padding:11px 18px}
+}
+/* Spiegels blijven smal op tablet en kleine laptop */
+@media (min-width:900px) and (max-width:1119.98px){
+  .start{flex-wrap:nowrap;gap:40px}
+  .start-tekst,.start-fotos{flex:1 1 0}
+  .start h1{font-size:48px}
+  .start-fotos{gap:16px}
+  .start-fotos img{height:340px}
+  .start-fotos img:nth-child(2){height:440px}
+}
+@media (min-width:700px) and (max-width:899.98px){
+  .start-fotos{flex:0 1 560px;margin:0 auto}
+}
+@media (min-width:700px) and (max-width:767.98px){
+  .hoofdnav{gap:13px;font-size:15px}
+  .hoofdnav .knop{padding:11px 14px}
+}
+@media (max-width:359.98px){
+  .kop{flex-wrap:nowrap;gap:8px}
+  .kop .merk{font-size:18px;gap:8px;white-space:nowrap}
+  .kop .merk img{width:28px;height:26px}
+}
+
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important}
 }
